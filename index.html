@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>BOOKIE | Your Stay, Our Priority</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">BOOK<span>IE</span><small>STAY DIFFERENT</small></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#hotels">Explore Hotels</a>
+    <a href="#how">How It Works</a>
+    <a href="#booking" class="nav-button">Book a Stay</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">THE BOOKIE EXPERIENCE</span>
+    <h1>Find Your Perfect<br><span>Place to Stay.</span></h1>
+    <p>Discover beautiful accommodation, enjoy a smooth reservation process, and let BOOKIE handle the details.</p>
+    <a href="#hotels" class="gold-button">Explore Hotels <span>→</span></a>
+  </div>
+  <div class="hero-note">
+    <span class="gold-dot"></span> YOUR COMFORT. OUR PRIORITY.
+  </div>
+</section>
+
+<section class="intro section-wrap">
+  <div>
+    <span class="eyebrow">WELCOME TO BOOKIE</span>
+    <h2>More than a stay.<br><span>An experience.</span></h2>
+  </div>
+  <p>Whether you're travelling for business, relaxation or a special occasion, BOOKIE helps you find accommodation that suits your needs and budget.</p>
+</section>
+
+<section class="hotels-section section-wrap" id="hotels">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+      <h2>Find Your <span>Stay</span></h2>
+      <p class="muted">Explore our featured accommodation options.</p>
+    </div>
+    <span class="hotel-count" id="hotelCount">20 HOTELS</span>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="searchInput" placeholder="Search hotel or city...">
+    <select id="priceFilter">
+      <option value="all">All price ranges</option>
+      <option value="budget">Budget: Under ₦30,000</option>
+      <option value="standard">Standard: ₦30,000 – ₦49,999</option>
+      <option value="premium">Premium: ₦50,000 – ₦74,999</option>
+      <option value="luxury">Luxury: ₦75,000 and above</option>
+    </select>
+  </div>
+
+  <div class="hotel-grid" id="hotelGrid"></div>
+</section>
+
+<section class="how-section" id="how">
+  <div class="section-wrap">
+    <div class="center-heading">
+      <span class="eyebrow">SIMPLE. PERSONAL. CONVENIENT.</span>
+      <h2>How BOOKIE <span>Works</span></h2>
+      <p>We make finding and arranging your stay easier.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-number">01</span>
+        <div class="step-icon">⌕</div>
+        <h3>Explore</h3>
+        <p>Browse available hotel options and choose the room that suits you.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">02</span>
+        <div class="step-icon">✉</div>
+        <h3>Send a Request</h3>
+        <p>Submit your accommodation request through our website and WhatsApp.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">03</span>
+        <div class="step-icon">✓</div>
+        <h3>We Confirm</h3>
+        <p>Our team checks with the hotel and contacts you with the confirmed details.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">04</span>
+        <div class="step-icon">⌂</div>
+        <h3>Enjoy Your Stay</h3>
+        <p>Once your reservation is confirmed, we send you the details and hotel confirmation code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking-section section-wrap" id="booking">
+  <div class="booking-intro">
+    <span class="eyebrow">LET'S ARRANGE YOUR STAY</span>
+    <h2>Make a Booking <span>Request</span></h2>
+    <p>Complete the details below. Our team will check availability and contact you to confirm your reservation.</p>
+
+    <div class="booking-promise">
+      <span>✦</span>
+      <div>
+        <strong>Personal booking assistance</strong>
+        <small>Our team handles your reservation manually.</small>
+      </div>
+    </div>
+  </div>
+
+  <form id="bookingForm" class="booking-form">
+    <div class="form-title">
+      <h3>Your Accommodation Details</h3>
+      <p>Fields marked * are required.</p>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Full name *
+        <input type="text" id="customerName" placeholder="Your full name" required>
+      </label>
+
+      <label>
+        Phone number *
+        <input type="tel" id="customerPhone" placeholder="e.g. 08012345678" required>
+      </label>
+
+      <label>
+        Select hotel *
+        <select id="hotelSelect" required>
+          <option value="">Choose a hotel</option>
+        </select>
+      </label>
+
+      <label>
+        Room category *
+        <select id="roomSelect" required disabled>
+          <option value="">Choose a room</option>
+        </select>
+      </label>
+
+      <label>
+        Check-in date *
+        <input type="date" id="checkIn" required>
+      </label>
+
+      <label>
+        Check-out date *
+        <input type="date" id="checkOut" required>
+      </label>
+
+      <label>
+        Number of guests *
+        <select id="guests" required>
+          <option value="1">1 guest</option>
+          <option value="2" selected>2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+          <option value="5">5 guests</option>
+          <option value="6">6 guests</option>
+        </select>
+      </label>
+
+      <label>
+        Additional requests
+        <input type="text" id="notes" placeholder="Any special request?">
+      </label>
+    </div>
+
+    <div class="price-summary">
+      <h3>Booking Price Summary</h3>
+      <div class="summary-line">
+        <span>Hotel accommodation</span>
+        <strong id="roomCost">₦0</strong>
+      </div>
+      <div class="summary-line">
+        <span>Number of nights</span>
+        <strong id="nightCount">0 nights</strong>
+      </div>
+      <div class="summary-line service-line">
+        <span>BOOKIE service charge <small>(once per reservation)</small></span>
+        <strong>₦3,000</strong>
+      </div>
+      <div class="summary-total">
+        <span>Estimated total</span>
+        <strong id="totalCost">₦0</strong>
+      </div>
+      <p class="price-note">Final hotel availability and room pricing must be confirmed by our team. The ₦3,000 service charge is added once per reservation, not per night.</p>
+    </div>
+
+    <button type="submit" class="submit-button">SEND BOOKING REQUEST ON WHATSAPP <span>→</span></button>
+    <p class="form-disclaimer">Submitting a request does not mean your hotel reservation is confirmed. Our team will contact you after checking availability.</p>
+  </form>
+</section>
+
+<section class="contact-banner">
+  <div>
+    <span class="eyebrow">NEED HELP?</span>
+    <h2>Let's find your <span>perfect stay.</span></h2>
+    <p>Have a question? Our team is ready to assist you.</p>
+  </div>
+  <a href="#booking" class="gold-button">Get Started →</a>
+</section>
+</main>
+
+<footer class="footer">
+  <a href="#" class="logo">BOOK<span>IE</span><small>STAY DIFFERENT</small></a>
+  <p>Accommodation made easier. Your stay, our priority.</p>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> BOOKIE. All rights reserved.</span>
+    <span>Find your stay. Leave the details to us.</span>
+  </div>
+</footer>
+
+<a href="#" class="floating-whatsapp" id="floatingWhatsApp" aria-label="Contact BOOKIE on WhatsApp">☏</a>
+
+<script src="script.js"></script>
+</body>
+</html>
