@@ -2,15 +2,15 @@ const BOOKIESAFE_WHATSAPP = "2349018488303"; // Replace with your WhatsApp numbe
 const SERVICE_CHARGE = 3000;
 
 const hotels = [
-  {name:"Grand Meridian Hotel",city:"Lagos",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,Executive:35000,Deluxe:60000,Executive:100000}},
-  {name:"Royal Crest Suites",city:"Abuja",image:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",rooms:{Standard:18000,Executive:40000,Deluxe:65000,Executive:95000}},
+  {name:"Grand Meridian Hotel",city:"Lagos",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,MINI:35000,Deluxe:60000,Executive:100000}},
+  {name:"Royal Crest Suites",city:"Abuja",image:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",rooms:{Standard:18000,MINI:40000,Deluxe:65000,Executive:95000}},
   {name:"Golden Palace Hotel",city:"Port Harcourt",image:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",rooms:{Standard:20000,Classic:38000,Deluxe:70000,Executive:100000}},
   {name:"Blue Horizon Hotel",city:"Yenagoa",image:"https://images.unsplash.com/photo-1578774204375-826dc5d996ed?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,Classic:30000,Deluxe:55000,Executive:85000}},
-  {name:"Crystal Bay Suites",city:"Lagos",image:"https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",rooms:{Standard:22000,Classic:45000,Deluxe:68000,Executive:100000}},
-  {name:"The Imperial Lodge",city:"Abuja",image:"https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80",rooms:{Standard:25000,Classic:42000,Deluxe:75000,Executive:100000}},
-  {name:"Emerald Garden Hotel",city:"Warri",image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:17000,Classic:33000,Deluxe:58000,Executive:90000}},
-  {name:"Skyline Luxury Suites",city:"Lagos",image:"https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:20000,Classic:48000,Deluxe:72000,Executive:100000}},
-  {name:"Ocean Pearl Hotel",city:"Port Harcourt",image:"https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,Classic:32000,Deluxe:60000,Executive:88000}},
+  {name:"Crystal Bay Suites",city:"Lagos",image:"https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",rooms:{Standard:22000,Classic:45000,Deluxe:68000,MINISUITE:100000}},
+  {name:"The Imperial Lodge",city:"Abuja",image:"https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80",rooms:{Standard:25000,Classic:42000,Deluxe:75000,MINISUITE:100000}},
+  {name:"Emerald Garden Hotel",city:"Warri",image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:17000,Classic:33000,Deluxe:58000,MINISUITE:90000}},
+  {name:"Skyline Luxury Suites",city:"Lagos",image:"https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:20000,Classic:48000,Deluxe:72000,MINISUITE:100000}},
+  {name:"Ocean Pearl Hotel",city:"Port Harcourt",image:"https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,Classic:32000,Deluxe:60000,MINISUITE:88000}},
   {name:"Diamond Crown Hotel",city:"Abuja",image:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",rooms:{Standard:23000,Classic:45000,Deluxe:70000,Executive:100000}},
   {name:"Sunrise Residency",city:"Yenagoa",image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",rooms:{Standard:18000,Classic:36000,Deluxe:55000,Executive:80000}},
   {name:"Platinum Suites",city:"Lagos",image:"https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=900&q=80",rooms:{Standard:25000,Classic:50000,Deluxe:75000,Executive:100000}},
