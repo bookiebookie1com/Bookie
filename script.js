@@ -1,5 +1,4 @@
-
-const BOOKIESAFE_WHATSAPP = "2348000000000"; // Replace with your real WhatsApp number
+const BOOKIESAFE_WHATSAPP = "2348000000000"; // Replace with your WhatsApp number
 const SERVICE_CHARGE = 3000;
 
 const hotels = [
@@ -42,8 +41,9 @@ function renderHotels() {
       hotel.name.toLowerCase().includes(search) ||
       hotel.city.toLowerCase().includes(search);
 
-    const lowestPrice = Math.min(...Object.values(hotel.rooms));
-    const matchesPrice = maxPrice === "all" || lowestPrice <= Number(maxPrice);
+    const matchesPrice =
+      maxPrice === "all" ||
+      Object.values(hotel.rooms).some(price => price <= Number(maxPrice));
 
     return matchesSearch && matchesPrice;
   });
@@ -51,34 +51,52 @@ function renderHotels() {
   hotelGrid.innerHTML = "";
 
   if (!filtered.length) {
-    hotelGrid.innerHTML = '<div class="no-results">No matching hotels found. Try another search.</div>';
+    hotelGrid.innerHTML =
+      '<div class="no-results">No matching hotels found. Try another search.</div>';
     return;
   }
 
   filtered.forEach(hotel => {
-    const roomHTML = Object.entries(hotel.rooms).map(([room, price]) => `
-      <div class="room-price">
-        <span>${room}</span>
-        <strong>${money(price)}</strong>
-      </div>
-    `).join("");
+    const roomOptions = Object.entries(hotel.rooms).map(([room, price]) =>
+      `<option value="${room}">${room} — ${money(price)} / night</option>`
+    ).join("");
 
     const card = document.createElement("article");
     card.className = "hotel-card";
+
     card.innerHTML = `
-      <img class="hotel-image" src="${hotel.image}" alt="${hotel.name}" loading="lazy">
+      <img class="hotel-image" src="${hotel.image}"
+        alt="${hotel.name}" loading="lazy">
+
       <div class="hotel-info">
         <h3>${hotel.name}</h3>
         <p class="hotel-city">📍 ${hotel.city}</p>
-        <div class="room-prices">${roomHTML}</div>
-        <button class="btn btn-gold choose-hotel" type="button">Request this hotel</button>
+
+        <label class="room-selector-label">
+          Choose your room category
+          <select class="card-room-select">
+            ${roomOptions}
+          </select>
+        </label>
+
+        <button class="btn btn-gold choose-hotel" type="button">
+          Select This Room
+        </button>
       </div>
     `;
 
     card.querySelector(".choose-hotel").addEventListener("click", () => {
       hotelSelect.value = hotel.name;
       updateRooms();
-      document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+
+      const selectedRoom = card.querySelector(".card-room-select").value;
+      roomSelect.value = selectedRoom;
+
+      updateEstimate();
+
+      document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+      });
     });
 
     hotelGrid.appendChild(card);
@@ -100,10 +118,10 @@ function updateRooms() {
   const hotel = hotels.find(item => item.name === hotelSelect.value);
 
   if (hotel) {
-    Object.keys(hotel.rooms).forEach(room => {
+    Object.entries(hotel.rooms).forEach(([room, price]) => {
       const option = document.createElement("option");
       option.value = room;
-      option.textContent = `${room} — ${money(hotel.rooms[room])} per night`;
+      option.textContent = `${room} — ${money(price)} per night`;
       roomSelect.appendChild(option);
     });
   }
@@ -131,14 +149,13 @@ function updateEstimate() {
 
   const nightlyPrice = hotel && room ? hotel.rooms[room] : 0;
   const subtotal = nightlyPrice * nights;
-  const charge = subtotal > 0 ? SERVICE_CHARGE : 0;
-  const total = subtotal + charge;
+  const total = subtotal + (subtotal > 0 ? SERVICE_CHARGE : 0);
 
   document.getElementById("nightlyPrice").textContent =
     nightlyPrice ? money(nightlyPrice) : "—";
 
   document.getElementById("nightCount").textContent =
-    nights ? nights : "—";
+    nights || "—";
 
   document.getElementById("roomSubtotal").textContent =
     subtotal ? money(subtotal) : "—";
@@ -188,7 +205,7 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
   }
 
   if (!nights) {
-    alert("Please select a valid check-in and check-out date. Check-out must be after check-in.");
+    alert("Please select valid check-in and check-out dates.");
     return;
   }
 
@@ -202,7 +219,7 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
   const total = subtotal + SERVICE_CHARGE;
 
   const message = [
-    "Hello BOOKIESAFE, I would like to make a hotel booking request.",
+    "Hello BOOKIESAFE, I would like to make a booking request.",
     "",
     "CUSTOMER DETAILS",
     "Name: " + name,
@@ -211,28 +228,28 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
     "BOOKING DETAILS",
     "Hotel: " + hotel.name,
     "Location: " + hotel.city,
-    "Room: " + room,
+    "Room category: " + room,
     "Guests: " + guests,
     "Check-in: " + checkIn,
     "Check-out: " + checkOut,
-    "Nights: " + nights,
+    "Number of nights: " + nights,
     "",
-    "PRICE ESTIMATE",
-    "Room price per night: " + money(nightlyPrice),
+    "PRICE BREAKDOWN",
+    "Price per night: " + money(nightlyPrice),
     "Accommodation subtotal: " + money(subtotal),
     "BOOKIESAFE service charge: " + money(SERVICE_CHARGE),
     "Estimated total: " + money(total),
     "",
     "Additional requests: " + (notes || "None"),
     "",
-    "Please confirm current availability and final pricing with the hotel.",
-    "I understand this is a booking request and not a confirmed reservation."
+    "Please verify availability and final price with the hotel.",
+    "I understand this is a booking request, not a confirmed reservation."
   ].join("\n");
 
-  const whatsappURL =
-    "https://wa.me/" + BOOKIESAFE_WHATSAPP + "?text=" + encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
+  window.open(
+    "https://wa.me/" + BOOKIESAFE_WHATSAPP + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
 });
 
 document.getElementById("searchInput").addEventListener("input", renderHotels);
@@ -245,7 +262,7 @@ document.getElementById("checkOut").addEventListener("change", updateEstimate);
 
 document.getElementById("contactWhatsApp").href =
   "https://wa.me/" + BOOKIESAFE_WHATSAPP +
-  "?text=" + encodeURIComponent("Hello BOOKIESAFE, I need assistance with a hotel stay.");
+  "?text=" + encodeURIComponent("Hello BOOKIESAFE, I need assistance.");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -263,4 +280,4 @@ populateHotels();
 renderHotels();
 setDateMinimums();
 updateEstimate();
-                                                                                                                                                              
+   
