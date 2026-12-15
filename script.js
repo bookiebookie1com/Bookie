@@ -1,506 +1,228 @@
 
-/* =====================================
-   BOOKIE WEBSITE SETTINGS
-===================================== */
-
-// Replace this with your real WhatsApp Business number.
-// Use country code, without + or spaces.
-const BOOKIE_WHATSAPP = "2349018488303";
-
-// Fixed charge for each reservation, not each night.
-const BOOKIE_SERVICE_CHARGE = 3000;
-
-
-/* =====================================
-   HOTEL DATABASE
-===================================== */
-
-const hotels = [
-  {
-    id: 1,
-    name: "Grand Meridian Hotel",
-    city: "Lagos",
-    image: "photo-1566073771259-6a8506099945",
-    rooms: { Standard: 15000, Classic: 35000, Deluxe: 60000, Executive: 100000 }
-  },
-  {
-    id: 2,
-    name: "Royal Crest Suites",
-    city: "Abuja",
-    image: "photo-1542314831-068cd1dbfeeb",
-    rooms: { Standard: 18000, Classic: 40000, Deluxe: 65000, Executive: 95000 }
-  },
-  {
-    id: 3,
-    name: "Golden Palace Hotel",
-    city: "Port Harcourt",
-    image: "photo-1564501049412-61c2a3083791",
-    rooms: { Standard: 20000, Classic: 38000, Deluxe: 70000, Executive: 100000 }
-  },
-  {
-    id: 4,
-    name: "Blue Horizon Hotel",
-    city: "Yenagoa",
-    image: "photo-1571896349842-33c89424de2d",
-    rooms: { Standard: 15000, Classic: 30000, Deluxe: 55000, Executive: 85000 }
-  },
-  {
-    id: 5,
-    name: "Crystal Bay Suites",
-    city: "Lagos",
-    image: "photo-1582719508461-905c673771fd",
-    rooms: { Standard: 22000, Classic: 45000, Deluxe: 68000, Executive: 100000 }
-  },
-  {
-    id: 6,
-    name: "The Imperial Lodge",
-    city: "Abuja",
-    image: "photo-1590490360182-c33d57733427",
-    rooms: { Standard: 25000, Classic: 42000, Deluxe: 75000, Executive: 100000 }
-  },
-  {
-    id: 7,
-    name: "Emerald Garden Hotel",
-    city: "Warri",
-    image: "photo-1568084680786-a84f91d1153c",
-    rooms: { Standard: 17000, Classic: 33000, Deluxe: 58000, Executive: 90000 }
-  },
-  {
-    id: 8,
-    name: "Skyline Luxury Suites",
-    city: "Lagos",
-    image: "photo-1600210492486-724fe5c67fb0",
-    rooms: { Standard: 20000, Classic: 48000, Deluxe: 72000, Executive: 100000 }
-  },
-  {
-    id: 9,
-    name: "Ocean Pearl Hotel",
-    city: "Port Harcourt",
-    image: "photo-1578683010236-d716f9a3f461",
-    rooms: { Standard: 15000, Classic: 32000, Deluxe: 60000, Executive: 88000 }
-  },
-  {
-    id: 10,
-    name: "Diamond Crown Hotel",
-    city: "Abuja",
-    image: "photo-1596436889106-be35e843f974",
-    rooms: { Standard: 23000, Classic: 45000, Deluxe: 70000, Executive: 100000 }
-  },
-  {
-    id: 11,
-    name: "Sunrise Residency",
-    city: "Yenagoa",
-    image: "photo-1563911302283-d2bc129e7570",
-    rooms: { Standard: 18000, Classic: 36000, Deluxe: 55000, Executive: 80000 }
-  },
-  {
-    id: 12,
-    name: "Platinum Suites",
-    city: "Lagos",
-    image: "photo-1611892440504-42a792e24d32",
-    rooms: { Standard: 25000, Classic: 50000, Deluxe: 75000, Executive: 100000 }
-  },
-  {
-    id: 13,
-    name: "Paradise View Hotel",
-    city: "Warri",
-    image: "photo-1602002418082-a4443e081dd1",
-    rooms: { Standard: 15000, Classic: 35000, Deluxe: 62000, Executive: 90000 }
-  },
-  {
-    id: 14,
-    name: "Crown Heights Hotel",
-    city: "Abuja",
-    image: "photo-1613977257363-707ba9348227",
-    rooms: { Standard: 20000, Classic: 40000, Deluxe: 65000, Executive: 95000 }
-  },
-  {
-    id: 15,
-    name: "Velvet Rose Suites",
-    city: "Lagos",
-    image: "photo-1595576508898-0ad5c879a061",
-    rooms: { Standard: 22000, Classic: 38000, Deluxe: 70000, Executive: 100000 }
-  },
-  {
-    id: 16,
-    name: "Elite Grand Hotel",
-    city: "Port Harcourt",
-    image: "photo-1600607687939-ce8a6c25118c",
-    rooms: { Standard: 25000, Classic: 48000, Deluxe: 75000, Executive: 100000 }
-  },
-  {
-    id: 17,
-    name: "Palm Residence",
-    city: "Yenagoa",
-    image: "photo-1601918774946-25832a4be0d6",
-    rooms: { Standard: 15000, Classic: 30000, Deluxe: 52000, Executive: 85000 }
-  },
-  {
-    id: 18,
-    name: "Royal Orchid Hotel",
-    city: "Abuja",
-    image: "photo-1584132967334-10e028bd69f7",
-    rooms: { Standard: 19000, Classic: 42000, Deluxe: 68000, Executive: 98000 }
-  },
-  {
-    id: 19,
-    name: "Heritage Luxury Inn",
-    city: "Lagos",
-    image: "photo-1601918774946-25832a4be0d6",
-    rooms: { Standard: 20000, Classic: 45000, Deluxe: 72000, Executive: 100000 }
-  },
-  {
-    id: 20,
-    name: "The Monarch Suites",
-    city: "Port Harcourt",
-    image: "photo-1616486338812-3dadae4b4ace",
-    rooms: { Standard: 25000, Classic: 50000, Deluxe: 80000, Executive: 100000 }
-  }
-];
-
-
-/* =====================================
-   HELPER FUNCTIONS
-===================================== */
-
-const money = amount =>
-  "₦" + Number(amount).toLocaleString("en-NG");
-
-const getHotel = id =>
-  hotels.find(hotel => hotel.id === Number(id));
-
-const today = new Date().toISOString().split("T")[0];
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
-/* =====================================
-   DISPLAY HOTEL COLLECTION
-===================================== */
-
-const hotelGrid = document.getElementById("hotelGrid");
-
-function displayHotels(list) {
-  hotelGrid.innerHTML = "";
-
-  document.getElementById("hotelCount").textContent =
-    `${list.length} HOTELS`;
-
-  if (!list.length) {
-    hotelGrid.innerHTML =
-      '<div class="no-results">No hotels found. Try another search.</div>';
-    return;
-  }
-
-  list.forEach(hotel => {
-    const roomHTML = Object.entries(hotel.rooms)
-      .map(([room, price]) => `
-        <div class="room-option">
-          <span>${room}</span>
-          <strong>${money(price)}</strong>
-          <button type="button"
-            onclick="selectRoom(${hotel.id}, '${room}')">
-            Select
-          </button>
-        </div>
-      `).join("");
-
-    const imageURL =
-      `https://images.unsplash.com/${hotel.image}?auto=format&fit=crop&w=900&q=80`;
-
-    const card = document.createElement("article");
-    card.className = "hotel-card";
-
-    card.innerHTML = `
-      <div class="hotel-image"
-        style="background-image:url('${imageURL}')">
-        <span class="hotel-location">⌖ ${hotel.city}, Nigeria</span>
-      </div>
-
-      <div class="hotel-body">
-        <h3>${hotel.name}</h3>
-        <p class="hotel-subtitle">Accommodation • ${hotel.city}</p>
-        <div class="room-list">${roomHTML}</div>
-      </div>
-    `;
-
-    hotelGrid.appendChild(card);
-  });
+:root {
+  --black: #090909;
+  --panel: #141414;
+  --panel-light: #1c1c1c;
+  --gold: #d6ad62;
+  --gold-light: #f1d69b;
+  --white: #f8f6f1;
+  --muted: #aaa49a;
+  --border: rgba(214,173,98,.22);
 }
 
-displayHotels(hotels);
-
-
-/* =====================================
-   HOTEL SEARCH AND PRICE FILTER
-===================================== */
-
-const searchInput = document.getElementById("searchInput");
-const priceFilter = document.getElementById("priceFilter");
-
-function filterHotels() {
-  const query = searchInput.value.toLowerCase().trim();
-  const range = priceFilter.value;
-
-  const filtered = hotels.filter(hotel => {
-    const matchesSearch =
-      hotel.name.toLowerCase().includes(query) ||
-      hotel.city.toLowerCase().includes(query);
-
-    const prices = Object.values(hotel.rooms);
-    const lowestPrice = Math.min(...prices);
-
-    let matchesPrice = true;
-
-    if (range === "budget") {
-      matchesPrice = lowestPrice < 30000;
-    } else if (range === "standard") {
-      matchesPrice = prices.some(p => p >= 30000 && p < 50000);
-    } else if (range === "premium") {
-      matchesPrice = prices.some(p => p >= 50000 && p < 75000);
-    } else if (range === "luxury") {
-      matchesPrice = prices.some(p => p >= 75000);
-    }
-
-    return matchesSearch && matchesPrice;
-  });
-
-  displayHotels(filtered);
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
 }
-
-searchInput.addEventListener("input", filterHotels);
-priceFilter.addEventListener("change", filterHotels);
-
-
-/* =====================================
-   BOOKING FORM HOTEL AND ROOM SELECTION
-===================================== */
-
-const hotelSelect = document.getElementById("hotelSelect");
-const roomSelect = document.getElementById("roomSelect");
-
-hotels.forEach(hotel => {
-  const option = document.createElement("option");
-  option.value = hotel.id;
-  option.textContent = `${hotel.name} - ${hotel.city}`;
-  hotelSelect.appendChild(option);
-});
-
-hotelSelect.addEventListener("change", () => {
-  const hotel = getHotel(hotelSelect.value);
-
-  roomSelect.innerHTML = '<option value="">Choose a room</option>';
-  roomSelect.disabled = !hotel;
-
-  if (hotel) {
-    Object.entries(hotel.rooms).forEach(([room, price]) => {
-      const option = document.createElement("option");
-      option.value = room;
-      option.textContent = `${room} - ${money(price)} per night`;
-      roomSelect.appendChild(option);
-    });
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+.site-header {
+  min-height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,8,8,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.logo {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.logo span { color: var(--gold); }
+nav { display: flex; align-items: center; gap: 30px; }
+nav a { color: #ddd; font-size: .9rem; transition: color .2s; }
+nav a:hover { color: var(--gold); }
+.nav-cta {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px 17px;
+  border-radius: 3px;
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-size: 1.8rem;
+}
+.hero {
+  min-height: 610px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 90px 8%;
+  background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.65) 48%, rgba(0,0,0,.2));
+}
+.hero-content { position: relative; max-width: 650px; z-index: 1; }
+.eyebrow {
+  color: var(--gold);
+  font-size: .75rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+h1, h2, h3 { line-height: 1.2; }
+h1, h2 { font-family: "Playfair Display", serif; }
+h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin-bottom: 20px; }
+h1 span { color: var(--gold-light); }
+.hero-copy { color: #e0ded9; max-width: 520px; font-size: 1.05rem; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 13px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn-gold { background: var(--gold); color: #17120a; }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline { border-color: rgba(255,255,255,.65); color: white; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.hero-promise { margin-top: 45px; color: var(--gold-light); font-size: .75rem; letter-spacing: 2px; }
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 27px 8%;
+  background: #111;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.trust-strip div { display: flex; flex-direction: column; gap: 3px; }
+.trust-strip strong { color: var(--gold); font-size: 1.45rem; }
+.trust-strip span { color: var(--muted); font-size: .82rem; }
+.section { padding: 85px 8%; }
+.section-heading { margin-bottom: 30px; }
+.section-heading h2, .booking-intro h2, .contact-section h2 { font-size: clamp(2rem,4vw,3rem); margin-bottom: 10px; }
+.muted { color: var(--muted); }
+.search-panel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-bottom: 30px;
+}
+label { display: flex; flex-direction: column; gap: 8px; color: #ddd; font-size: .88rem; }
+input, select, textarea {
+  width: 100%;
+  color: var(--white);
+  background: #0c0c0c;
+  border: 1px solid #39342b;
+  border-radius: 4px;
+  padding: 13px 12px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+select option { background: #111; }
+.hotel-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.hotel-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: transform .25s, border-color .25s;
+}
+.hotel-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.hotel-image { width: 100%; height: 205px; object-fit: cover; display: block; }
+.hotel-info { padding: 19px; }
+.hotel-info h3 { font-size: 1.15rem; margin-bottom: 5px; }
+.hotel-city { color: var(--muted); font-size: .85rem; margin-bottom: 15px; }
+.room-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 15px 0; }
+.room-price {
+  padding: 9px;
+  background: #0d0d0d;
+  border: 1px solid #29251e;
+  border-radius: 4px;
+}
+.room-price span { display: block; color: var(--muted); font-size: .72rem; }
+.room-price strong { color: var(--gold-light); font-size: .9rem; }
+.hotel-info .btn { width: 100%; padding: 11px; font-size: .88rem; }
+.no-results { grid-column: 1/-1; padding: 35px; color: var(--muted); text-align: center; }
+.how-section { background: #101010; }
+.centered { text-align: center; }
+.steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; margin-top: 38px; }
+.step-card { background: var(--panel); border: 1px solid var(--border); padding: 25px 20px; border-radius: 5px; }
+.step-card span { color: var(--gold); font-size: 1.7rem; font-weight: 700; }
+.step-card h3 { margin: 15px 0 9px; font-size: 1.05rem; }
+.step-card p { color: var(--muted); font-size: .88rem; }
+.booking-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
+.booking-intro p:not(.eyebrow) { color: var(--muted); }
+.booking-note { margin-top: 25px; padding: 18px; border-left: 3px solid var(--gold); background: var(--panel); color: #c8c2b8; font-size: .88rem; }
+.booking-note strong { color: var(--gold-light); }
+.booking-form { background: var(--panel); padding: 27px; border: 1px solid var(--border); border-radius: 7px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+.full-width { grid-column: 1/-1; }
+.price-summary { margin-top: 25px; padding: 20px; background: #0b0b0b; border: 1px solid var(--border); border-radius: 5px; }
+.price-summary h3 { color: var(--gold-light); margin-bottom: 14px; }
+.price-summary div { display: flex; justify-content: space-between; gap: 15px; padding: 8px 0; color: var(--muted); font-size: .9rem; border-bottom: 1px solid #25221d; }
+.price-summary strong { color: var(--white); text-align: right; }
+.price-summary .total-row { border: 0; padding-top: 15px; font-size: 1.05rem; color: var(--gold-light); }
+.price-summary .total-row strong { color: var(--gold-light); font-size: 1.25rem; }
+.price-summary small { display: block; color: var(--muted); margin-top: 10px; font-size: .75rem; }
+.submit-btn { width: 100%; margin-top: 20px; }
+.contact-section { text-align: center; background: #111; }
+.contact-section p:not(.eyebrow) { color: var(--muted); margin: 10px 0 25px; }
+.site-footer { padding: 35px 8%; text-align: center; background: #070707; border-top: 1px solid var(--border); }
+.site-footer p { color: var(--gold); letter-spacing: 2px; font-size: .75rem; margin: 8px 0 15px; }
+.site-footer small { display: block; color: var(--muted); font-size: .75rem; }
+.footer-disclaimer { margin-top: 8px; }
+@media (max-width: 950px) {
+  .hotel-grid { grid-template-columns: repeat(2,1fr); }
+  .steps-grid { grid-template-columns: repeat(2,1fr); }
+  .booking-section { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (max-width: 650px) {
+  .site-header { padding: 0 5%; min-height: 68px; }
+  .menu-toggle { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #0b0b0b;
+    padding: 20px 6%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 17px;
+    border-bottom: 1px solid var(--border);
   }
-
-  calculatePrice();
-});
-
-roomSelect.addEventListener("change", calculatePrice);
-
-
-/* =====================================
-   SELECT ROOM FROM HOTEL CARD
-===================================== */
-
-function selectRoom(hotelId, roomName) {
-  hotelSelect.value = hotelId;
-  hotelSelect.dispatchEvent(new Event("change"));
-
-  roomSelect.value = roomName;
-  calculatePrice();
-
-  document.getElementById("booking").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-
-/* =====================================
-   DATE AND PRICE CALCULATION
-===================================== */
-
-const checkIn = document.getElementById("checkIn");
-const checkOut = document.getElementById("checkOut");
-
-checkIn.min = today;
-checkOut.min = today;
-
-checkIn.addEventListener("change", () => {
-  checkOut.min = checkIn.value || today;
-
-  if (checkOut.value && checkOut.value <= checkIn.value) {
-    checkOut.value = "";
-  }
-
-  calculatePrice();
-});
-
-checkOut.addEventListener("change", calculatePrice);
-
-document.getElementById("guests")
-  .addEventListener("change", calculatePrice);
-
-function getNights() {
-  if (!checkIn.value || !checkOut.value) return 0;
-
-  const start = new Date(checkIn.value + "T00:00:00");
-  const end = new Date(checkOut.value + "T00:00:00");
-
-  const difference = end - start;
-
-  if (difference <= 0) return 0;
-
-  return Math.round(difference / (1000 * 60 * 60 * 24));
-}
-
-function calculatePrice() {
-  const hotel = getHotel(hotelSelect.value);
-  const room = roomSelect.value;
-  const nights = getNights();
-
-  let roomPrice = 0;
-  let accommodationTotal = 0;
-  let grandTotal = 0;
-
-  if (hotel && room && nights > 0) {
-    roomPrice = hotel.rooms[room];
-    accommodationTotal = roomPrice * nights;
-
-    // Booking charge is added ONCE per reservation.
-    grandTotal = accommodationTotal + BOOKIE_SERVICE_CHARGE;
-  }
-
-  document.getElementById("roomCost").textContent =
-    money(accommodationTotal);
-
-  document.getElementById("nightCount").textContent =
-    `${nights} ${nights === 1 ? "night" : "nights"}`;
-
-  document.getElementById("totalCost").textContent =
-    money(grandTotal);
-}
-
-
-/* =====================================
-   SUBMIT BOOKING REQUEST TO WHATSAPP
-===================================== */
-
-document.getElementById("bookingForm")
-  .addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (BOOKIE_WHATSAPP === "2348000000000") {
-      alert("Please add your real BOOKIE WhatsApp number in script.js first.");
-      return;
-    }
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const hotel = getHotel(hotelSelect.value);
-    const room = roomSelect.value;
-    const guests = document.getElementById("guests").value;
-    const notes = document.getElementById("notes").value.trim();
-    const nights = getNights();
-
-    if (!hotel || !room) {
-      alert("Please select a hotel and room category.");
-      return;
-    }
-
-    if (nights < 1) {
-      alert("Please select valid check-in and check-out dates.");
-      return;
-    }
-
-    const accommodationTotal = hotel.rooms[room] * nights;
-    const total = accommodationTotal + BOOKIE_SERVICE_CHARGE;
-
-    const message = `
-*NEW BOOKIE ACCOMMODATION REQUEST*
-
-*Customer Details*
-Name: ${name}
-Phone: ${phone}
-
-*Hotel Details*
-Hotel: ${hotel.name}
-Location: ${hotel.city}, Nigeria
-Room: ${room}
-Price per night: ${money(hotel.rooms[room])}
-
-*Reservation Details*
-Check-in: ${checkIn.value}
-Check-out: ${checkOut.value}
-Number of nights: ${nights}
-Guests: ${guests}
-
-*PRICE BREAKDOWN*
-Accommodation: ${money(accommodationTotal)}
-BOOKIE service charge: ${money(BOOKIE_SERVICE_CHARGE)}
-*Estimated total: ${money(total)}*
-
-Additional requests:
-${notes || "None"}
-
-Please check hotel availability and confirm the reservation.
-
-_Note: This is a booking request, not a confirmed reservation._
-    `.trim();
-
-    const whatsappURL =
-      `https://wa.me/${BOOKIE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappURL, "_blank");
-  });
-
-
-/* =====================================
-   FLOATING WHATSAPP BUTTON
-===================================== */
-
-document.getElementById("floatingWhatsApp")
-  .addEventListener("click", function(event) {
-    event.preventDefault();
-
-    if (BOOKIE_WHATSAPP === "2348000000000") {
-      alert("Please add your real BOOKIE WhatsApp number in script.js first.");
-      return;
-    }
-
-    const message = encodeURIComponent(
-      "Hello BOOKIE, I would like to make an accommodation enquiry."
-    );
-
-    window.open(
-      `https://wa.me/${BOOKIE_WHATSAPP}?text=${message}`,
-      "_blank"
-    );
-  });
-
-
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-document.getElementById("menuToggle")
-  .addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("open");
-  });
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("open");
-  });
-});
-            
+  nav.open { display: flex; }
+  .hero { min-height: 570px; padding: 75px 6%; background-position: 60% center; }
+  .hero-overlay { background: rgba(0,0,0,.72); }
+  .hero-copy { font-size: .95rem; }
+  .trust-strip { padding: 22px 4%; }
+  .trust-strip strong { font-size: 1.15rem; }
+  .trust-strip span { font-size: .68rem; }
+  .section { padding: 60px 5%; }
+  .search-panel { grid-template-columns: 1fr; padding: 16px; }
+  .hotel-grid { grid-template-columns: 1fr; }
+  .hotel-image { height: 220px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .booking-form { padding: 18px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-width { grid-column: auto; }
+  .hero-actions .btn { width: 100%; }
+     }
+     
