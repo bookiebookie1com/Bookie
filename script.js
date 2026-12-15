@@ -2,7 +2,7 @@ const BOOKIESAFE_WHATSAPP = "2349018488303"; // Replace with your WhatsApp numbe
 const SERVICE_CHARGE = 3000;
 
 const hotels = [
-  {name:"Grand Meridian Hotel",city:"Lagos",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,MINI:35000,Deluxe:60000,Executive:100000}},
+  {name:"OPOLO HOTEL",city:"Lagos",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,MINI:35000,Deluxe:60000,Executive:100000}},
   {name:"Royal Crest Suites",city:"Abuja",image:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",rooms:{Standard:18000,MINI:40000,Deluxe:65000,Executive:95000}},
   {name:"Golden Palace Hotel",city:"Port Harcourt",image:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",rooms:{Standard:20000,Classic:38000,Deluxe:70000,Executive:100000}},
   {name:"Blue Horizon Hotel",city:"Yenagoa",image:"https://images.unsplash.com/photo-1578774204375-826dc5d996ed?auto=format&fit=crop&w=900&q=80",rooms:{Standard:15000,Classic:30000,Deluxe:55000,Executive:85000}},
