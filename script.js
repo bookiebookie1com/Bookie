@@ -1,4 +1,4 @@
-const BOOKIESAFE_WHATSAPP = "2348000000000"; // Replace with your WhatsApp number
+const BOOKIESAFE_WHATSAPP = "2349018488303"; // Replace with your WhatsApp number
 const SERVICE_CHARGE = 3000;
 
 const hotels = [
